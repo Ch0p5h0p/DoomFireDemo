@@ -1,0 +1,12 @@
+[package]
+name = "DoomFireDemo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+minifb = {
+    version = "0.29.0",
+    default-features = false,
+    features = ["x11"]
+}
+rand = "0.10.3"
