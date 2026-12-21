@@ -5,8 +5,8 @@ mod tests;
 mod fire;
 
 fn main() {
-    let width = 320;
-    let height = 200;
+    let width = 480;
+    let height = 290;
 
     let mut fire_fb = fire::FireFrameBuffer::new(width, height);
     fire_fb.set_row(0, 15);
@@ -16,12 +16,14 @@ fn main() {
         width,
         height,
         WindowOptions {
-            scale: Scale::X2,
+            scale: Scale::X4,
+            transparency: true,
+            borderless: true,
             ..WindowOptions::default()
         },
     ).unwrap();
 
-    window.set_target_fps(35);
+    window.set_target_fps(60);
 
     let mut buffer = vec![0x000000u32; width * height];
 
